@@ -30,6 +30,38 @@ The EOD and TUE variants normally require owning those game editions; the
 four prestige variants normally require reaching the matching in-game
 Prestige level. This mod grants all ten regardless.
 
+### Dogtags added by other mods
+
+`WTT-ContentBackport` adds eighteen more, all shipped locked
+(`AvailableAsDefault: false`). This mod unlocks those too:
+
+| Dogtag | Notes |
+|---|---|
+| `dogtags_twitch` | Twitch-exclusive |
+| `dogtags_square_tarkov2025` | |
+| `dogtags_melted_tarkov2025` | |
+| `dogtag_bear_immortal` | |
+| `dogtag_usec_immortal` | |
+| `dogtag_bear_acolyte` | |
+| `dogtag_usec_acolyte` | |
+| `dogtag_prestige_5` | |
+| `dogtag_prestige_6` | |
+| `dogtag_story_01_and_survived` | |
+| `dogtag_story_02_in_the_darkness` | |
+| `dogtag_story_03_didnt_escape_from_yourself` | |
+| `dogtag_story_04_for_humanity` | |
+| `dogtags_blackdivision_ferrum` | KordBreach sub-pack |
+| `dogtags_blackdivision_green` | KordBreach sub-pack |
+| `dogtags_blackdivision_old` | KordBreach sub-pack |
+| `dogtags_blackdivision_red` | KordBreach sub-pack |
+| `dogtags_double` | KordBreach sub-pack |
+
+That makes twenty-eight dogtags total when `WTT-ContentBackport` is
+installed. Load order is what makes this work, same as with backgrounds:
+WTT's customisation loader runs earlier in boot than this mod's
+`OnLoadOrder.PostLoad`, so those entries are already in the database when
+the mod runs.
+
 Nothing outside `DogTags` is touched - backgrounds, hideout walls, floors,
 ceilings, shooting-range targets, mannequin poses and gestures stay locked.
 
