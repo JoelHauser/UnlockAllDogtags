@@ -65,6 +65,22 @@ the mod runs.
 Nothing outside `DogTags` is touched - backgrounds, hideout walls, floors,
 ceilings, shooting-range targets, mannequin poses and gestures stay locked.
 
+### The Twitch dogtag needed a second fix
+
+`dogtags_twitch`'s Usec side points its `UsecTemplateId` at
+`5b9b9020e7ef6f5716480215` - the *vanilla in-raid loot item* ("Army dog tag"),
+not a purpose-made clone like every other dogtag in the game (including its
+own Bear side) gets. That item ships with `ExaminedByDefault: false`, since
+it's meant to be identified by looting one in a raid. Unlocking the
+customisation slot alone left it rendering as "Unknown item" on any profile
+that had never picked one up.
+
+The mod also walks every dogtag's `UsecTemplateId`/`BearTemplateId` and flips
+`ExaminedByDefault` to `true` on the backing item template wherever it's
+off. This is a WTT-ContentBackport data bug, not something specific to this
+one ID - the fix is general, so it self-heals any future dogtag shipped the
+same way.
+
 ## How it works
 
 `CustomizationController.GetCustomisationStorage` returns:
