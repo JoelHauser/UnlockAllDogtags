@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
     <AssemblyName>UnlockAllDogtags</AssemblyName>
     <RootNamespace>UnlockAllDogtags</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <DeployToSPT Condition="'$(DeployToSPT)' == ''">false</DeployToSPT>
   </PropertyGroup>
@@ -43,6 +43,8 @@
     </PropertyGroup>
     <MakeDir Directories="$(ModDir)" />
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModDir)" />
+    <!-- Never overwrite a config the user has already edited. -->
+    <Copy SourceFiles="config.jsonc" DestinationFolder="$(ModDir)" Condition="!Exists('$(ModDir)\config.jsonc')" />
   </Target>
 
   <!--
@@ -58,6 +60,7 @@
     <RemoveDir Directories="$(StagingDir)" />
     <MakeDir Directories="$(ModStageDir)" />
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModStageDir)" />
+    <Copy SourceFiles="config.jsonc" DestinationFolder="$(ModStageDir)" />
     <Copy SourceFiles="README.md" DestinationFolder="$(ModStageDir)" />
     <Delete Files="$(ZipPath)" />
     <ZipDirectory SourceDirectory="$(StagingDir)" DestinationFile="$(ZipPath)" />

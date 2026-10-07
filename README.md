@@ -1,7 +1,52 @@
 # Unlock All Dogtags
 
 Unlocks every dogtag skin in SPT 4.1.x. Install it and they are all
-selectable; no profile edit, no new game, no config.
+selectable; no profile edit, no new game. Out of the box everything is
+unlocked; `config.jsonc` lets you keep some of them as things to earn.
+
+## Config
+
+`config.jsonc` sits next to the DLL. Each category is `true` (unlocked
+straight away) or `false` (left to the game). Changes apply on the next
+server start.
+
+| Setting | Dogtags | If set to `false` |
+|---|---|---|
+| `Edition` | EOD + Unheard (`_eod`, `_tue`) | Only EOD / Unheard / matching SPT editions get them |
+| `StoryEndings` | `dogtag_story_01..04` | Locked - no in-game unlock in SPT |
+| `Prestige` | `dogtag_prestige_1..6` | 1-4 unlock as you reach Prestige 1-4; 5-6 stay locked |
+| `Achievements` | Rewards of achievements you can complete | Unlock when you complete the achievement |
+| `Other` | Twitch, preorder, KordBreach, other mods' dogtags | Locked |
+
+`AlwaysUnlock` / `NeverUnlock` take dogtag names or IDs and override the
+categories; `NeverUnlock` wins if a dogtag is in both.
+
+**Progression setup** - edition and ending tags right away on a Standard
+profile, prestige and achievement tags earned by playing:
+
+```jsonc
+"Edition": true,
+"StoryEndings": true,
+"Prestige": false,
+"Achievements": false,
+"Other": true,
+```
+
+SPT has four prestige levels, so `dogtag_prestige_5` and `_6`
+(WTT-ContentBackport) can't be earned by prestiging. Add them to
+`AlwaysUnlock` if you want them anyway; WTT also hands them out through a
+commando code.
+
+Turning a category off only stops this mod granting it. Anything a profile
+has already earned through the game stays unlocked, because this mod never
+writes to a save.
+
+How a dogtag is categorised: edition and story tags by name (the game
+grants editions in code, not data); prestige tags if a prestige level
+rewards them or their name contains `prestige`; achievement tags if an
+achievement with a real completion condition rewards them. WTT's
+commando-code achievements use a placeholder `Block` condition that can
+never be met, so they don't count as earnable.
 
 ## What it unlocks
 
@@ -28,7 +73,7 @@ variants per side:
 
 The EOD and TUE variants normally require owning those game editions; the
 four prestige variants normally require reaching the matching in-game
-Prestige level. This mod grants all ten regardless.
+Prestige level. With the default config this mod grants all ten regardless.
 
 ### Dogtags added by other mods
 
@@ -116,7 +161,7 @@ Produce a drop-in zip in `dist\`:
 
 ## Installing
 
-Copy `UnlockAllDogtags.dll` to:
+Copy `UnlockAllDogtags.dll` and `config.jsonc` to:
 
     <SPT install>\SPT_Runtime\user\mods\UnlockAllDogtags\
 

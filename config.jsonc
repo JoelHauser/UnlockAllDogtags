@@ -1,0 +1,31 @@
+{
+    // true  = unlocked for every profile as soon as the server starts.
+    // false = left to the game. Prestige and Achievements can still be earned
+    //         by playing; the other categories have no in-game unlock in SPT
+    //         and stay locked (see the README).
+
+    // dogtag_bear_eod, dogtag_usec_eod, dogtag_bear_tue, dogtag_usec_tue.
+    // Normally tied to an Edge of Darkness / Unheard account.
+    "Edition": true,
+
+    // dogtag_story_01..04 (added by WTT-ContentBackport): the four story endings.
+    "StoryEndings": true,
+
+    // dogtag_prestige_1..4 are rewards for reaching Prestige 1-4.
+    // dogtag_prestige_5/6 (WTT-ContentBackport) have no prestige level to earn
+    // them from in SPT - add them to AlwaysUnlock if you turn this off.
+    "Prestige": true,
+
+    // Dogtags rewarded by an achievement you can complete in raid
+    // (WTT-ContentBackport: Square Off, Explosive Liquidation).
+    "Achievements": true,
+
+    // Everything else: Twitch, preorder, KordBreach and other mods' dogtags.
+    "Other": true,
+
+    // Dogtag names or IDs to always unlock / never unlock, overriding the
+    // categories above. NeverUnlock wins if a dogtag is in both.
+    // e.g. "AlwaysUnlock": ["dogtag_prestige_5", "dogtag_prestige_6"]
+    "AlwaysUnlock": [],
+    "NeverUnlock": []
+}
