@@ -1,6 +1,6 @@
 # Unlock All Dogtags
 
-Unlocks every dogtag skin in SPT 4.1.x. Install it and they are all
+Unlocks every dogtag skin in SPT 5.0.x (the 4.1.x version lives on the main branch). Install it and they are all
 selectable; no profile edit, no new game. Out of the box everything is
 unlocked; `config.jsonc` lets you keep some of them as things to earn.
 

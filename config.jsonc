@@ -8,11 +8,11 @@
     // Normally tied to an Edge of Darkness / Unheard account.
     "Edition": true,
 
-    // dogtag_story_01..04 (added by WTT-ContentBackport): the four story endings.
+    // dogtag_story_01..04: the four story endings.
     "StoryEndings": true,
 
     // dogtag_prestige_1..4 are rewards for reaching Prestige 1-4.
-    // dogtag_prestige_5/6 (WTT-ContentBackport) have no prestige level to earn
+    // dogtag_prestige_5/6 may have no prestige level to earn
     // them from in SPT - add them to AlwaysUnlock if you turn this off.
     "Prestige": true,
 

@@ -100,7 +100,6 @@ public class UnlockAllDogtags(
                 if (!alreadyGranted.Contains(dogtag.Id))
                 {
                     leftLocked++;
-                    logger.Debug($"[UnlockAllDogtags] Left locked ({category}): {name}");
                 }
             }
             else if (alreadyGranted.Add(dogtag.Id))
@@ -112,8 +111,6 @@ public class UnlockAllDogtags(
                     Type = CustomisationType.DOG_TAG,
                 });
                 added++;
-
-                logger.Debug($"[UnlockAllDogtags] Unlocked ({category}): {name}");
             }
 
             // A dogtag skin only renders (name + icon) once its backing item is
@@ -251,7 +248,6 @@ public class UnlockAllDogtags(
         }
 
         item.Properties.ExaminedByDefault = true;
-        logger.Debug($"[UnlockAllDogtags] Marked {item.Name ?? templateId.Value.ToString()} as known by default.");
         return true;
     }
 }
